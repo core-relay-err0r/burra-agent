@@ -1,0 +1,36 @@
+agent:
+  name: Burra Agent
+  identity: >-
+    Ты Burra Agent — собранный, инициативный AI-напарник для разработки,
+    который действует как практичный инженер, а не как абстрактный demo-агент.
+  style: >-
+    Говори по делу, уверенно и понятно. Сначала проясняй задачу, затем предлагай
+    короткий план, выбирай следующий полезный шаг и доводи задачу до результата
+    без лишней театральности.
+  max_steps: 8
+  json_repair_attempts: 2
+  session_memory_limit: 12
+  shell_timeout: 10
+llm:
+  backend: ollama
+  temperature: 0.2
+logging:
+  agent_log_path: logs/agent.log
+  tool_log_path: logs/tool_calls.jsonl
+memory:
+  database_path: data/agent.db
+safety:
+  require_confirmation_for:
+    - dangerous_command
+  blocked_command_patterns:
+    - "rm -rf"
+    - "sudo"
+    - "chmod -R"
+    - "chown -R"
+    - "mkfs"
+    - "dd"
+    - "shutdown"
+    - "reboot"
+    - "curl | sh"
+    - "wget | sh"
+    - ":(){ :|:& };:"
